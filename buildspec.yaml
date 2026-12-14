@@ -2,10 +2,11 @@
 version: 0.2
  
 phases:
+  install
+    runtime-versions:
+      java: corretto21
   pre_build: 
     commands:
-      - apt-get update
-      - apt-get install -y maven
       - echo "Running Maven build..."
       - mvn clean install
       - echo "Logging in to Amazon ECR..."
