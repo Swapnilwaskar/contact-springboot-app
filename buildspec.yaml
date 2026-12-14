@@ -5,7 +5,8 @@ phases:
   pre_build: 
     commands:
       - echo "Running Maven build..."
-      - mvn clean install
+      - chmod +x mvnw
+      - ./mvnw clean install
       - echo "Logging in to Amazon ECR..."
       - aws --version
       - REPOSITORY_URI=211125644466.dkr.ecr.us-east-1.amazonaws.com/contact-app-ecr-repo
